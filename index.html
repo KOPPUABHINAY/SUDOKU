@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Duel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Home View -->
+        <div id="home-view" class="view active">
+            <h1 class="glow-text">SUDOKU DUEL</h1>
+            <div class="card glass">
+                <div class="input-group">
+                    <label>Player 1 Name</label>
+                    <input type="text" id="p1-name" placeholder="Enter Player 1" value="Player 1">
+                </div>
+                <div class="input-group">
+                    <label>Player 2 Name</label>
+                    <input type="text" id="p2-name" placeholder="Enter Player 2" value="Player 2">
+                </div>
+                <div class="input-group">
+                    <label>Select Difficulty</label>
+                    <div class="difficulty-grid">
+                        <button class="diff-btn cyan" data-diff="0">Very Easy</button>
+                        <button class="diff-btn green" data-diff="1">Easy</button>
+                        <button class="diff-btn yellow" data-diff="2">Medium</button>
+                        <button class="diff-btn red" data-diff="3">Hard</button>
+                    </div>
+                </div>
+                <button id="start-btn" class="primary-btn">Start Duel</button>
+            </div>
+        </div>
+
+        <!-- Intermission View -->
+        <div id="intermission-view" class="view">
+            <div class="card glass text-center">
+                <h2 id="intermission-title">Ready?</h2>
+                <p id="intermission-subtitle">It's your turn to solve the puzzle.</p>
+                <button id="ready-btn" class="primary-btn mt-4">I'm Ready</button>
+            </div>
+        </div>
+
+        <!-- Game View -->
+        <div id="game-view" class="view">
+            <div class="game-header">
+                <button id="back-btn" class="icon-btn">Back</button>
+                <div class="player-info">
+                    <h2 id="current-player-name">Player</h2>
+                    <span id="current-diff-badge" class="badge">Difficulty</span>
+                </div>
+                <div class="timer" id="game-timer">00:00</div>
+            </div>
+
+            <div class="stats-panel glass">
+                <div class="stat">
+                    <span>Correct</span>
+                    <strong id="correct-count" class="green-text">0 / 0</strong>
+                </div>
+                <div class="stat">
+                    <span>Mistakes</span>
+                    <strong id="mistake-count" class="red-text">0 / 3</strong>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="board-container">
+                <div id="sudoku-board" class="sudoku-grid">
+                    <!-- JS will populate 81 cells here -->
+                </div>
+            </div>
+
+            <!-- Numpad for mobile / easy input -->
+            <div class="numpad">
+                <button class="num-btn" data-val="1">1</button>
+                <button class="num-btn" data-val="2">2</button>
+                <button class="num-btn" data-val="3">3</button>
+                <button class="num-btn" data-val="4">4</button>
+                <button class="num-btn" data-val="5">5</button>
+                <button class="num-btn" data-val="6">6</button>
+                <button class="num-btn" data-val="7">7</button>
+                <button class="num-btn" data-val="8">8</button>
+                <button class="num-btn" data-val="9">9</button>
+            </div>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-view" class="view">
+            <h1 class="glow-text">FINAL RESULTS</h1>
+            <div class="card glass results-card">
+                <h2 id="winner-text" class="winner-glow">Winner: Player X</h2>
+                
+                <div class="player-result">
+                    <h3 id="r-p1-name">Player 1</h3>
+                    <p>Time: <span id="r-p1-time" class="yellow-text">00:00</span></p>
+                    <p>Status: <span id="r-p1-status">Completed</span></p>
+                </div>
+                <hr>
+                <div class="player-result">
+                    <h3 id="r-p2-name">Player 2</h3>
+                    <p>Time: <span id="r-p2-time" class="yellow-text">00:00</span></p>
+                    <p>Status: <span id="r-p2-status">Completed</span></p>
+                </div>
+
+                <button id="play-again-btn" class="primary-btn mt-4">Play Again</button>
+            </div>
+        </div>
+    </div>
+    <script src="sudoku.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
